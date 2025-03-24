@@ -46,6 +46,9 @@ rustPlatform.buildRustPackage rec {
     install -d -m0755 $dev/include/wasmtime
     install -m0644 $src/crates/c-api/include/*.h $dev/include
     install -m0644 $src/crates/c-api/include/wasmtime/*.h $dev/include/wasmtime
+
+    # `conf.h` is placed into the wrong spot, see https://github.com/bytecodealliance/wasmtime/issues/9382#issuecomment-2432791313
+    install -m0644 target/*/release/build/wasmtime-c-api-impl-*/out/include/wasmtime/conf.h $dev/include/wasmtime
   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
     install_name_tool -id \
       $dev/lib/libwasmtime.dylib \
